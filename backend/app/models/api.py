@@ -21,7 +21,8 @@ class SimulationResult(BaseModel):
     task: str
     agents: List[str]
     profiles: List[str]
-    metrics: Dict[str, float]
+    # Metrics may be None when not computable (e.g. EL without a baseline).
+    metrics: Dict[str, Optional[float]]
     decisions: List[Dict[str, Any]]
     status: str
     seed: Optional[int] = None
